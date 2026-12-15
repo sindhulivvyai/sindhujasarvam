@@ -1,3 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Sindhuja Sarvam">
+<meta property="og:description" content="One vision, Infinite possibilities. Nine businesses under one trusted name.">
+<meta property="og:image" content="https://www.sindhujasarvam.com/media/logo.webp">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Sindhuja Sarvam</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -127,17 +136,17 @@ img,video{max-width:100%;display:block}
 
 /* Division grid */
 .dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.dcard{position:relative;display:block;border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;background:var(--plum);aspect-ratio:3/4;isolation:isolate}
-.dcard{aspect-ratio:4/5}
-.dcard img,.dcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
-.dcard:hover img,.dcard:hover video{transform:scale(1.04)}
-.dcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(33,13,50,.05) 30%,rgba(33,13,50,.92) 100%)}
-.dcard .in{position:absolute;inset:auto 0 0 0;padding:20px;display:grid;gap:6px}
+.dcard{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;background:var(--plum);transition:transform .35s,box-shadow .35s}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(33,13,50,.6)}
+.dmedia{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.dmedia img,.dmedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.dcard:hover .dmedia img,.dcard:hover .dmedia video{transform:scale(1.04)}
+.dcard .in{padding:18px 20px 20px;display:grid;gap:6px;align-content:start}
 .dcard .tag{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi)}
 .dcard h3{font-size:clamp(20px,2vw,26px)}
 .dcard p{font-size:14px;color:#E1D9EE;line-height:1.45}
 .dcard .go{font-size:13px;font-weight:600;color:var(--gold-hi);margin-top:4px}
-@media (max-width:960px){.dgrid{grid-template-columns:repeat(2,1fr)}.dcard.feature{grid-column:span 2;aspect-ratio:16/11}}
+@media (max-width:960px){.dgrid{grid-template-columns:repeat(2,1fr)}.dcard.feature{grid-column:span 2}.dcard.feature .dmedia{aspect-ratio:16/11}}
 @media (max-width:460px){.dgrid{gap:12px}.dcard .in{padding:14px}.dcard p{display:none}}
 
 /* Pillars */
@@ -226,6 +235,8 @@ img,video{max-width:100%;display:block}
 .filters button{font:600 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:#fff}
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:18px}
+.vtext{font-size:14px;line-height:1.5;color:var(--muted)}
+.dark .vtext{color:var(--mist)}
 .vcard{display:grid;gap:10px;min-width:0}
 .vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--plum)}
 .vcard b{font-size:15px}
@@ -394,6 +405,8 @@ mark.gl{background:linear-gradient(transparent 60%,rgba(201,164,92,.42) 60%);col
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 
+</head>
+<body>
 <header class="hdr">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Sindhuja Sarvam home">
@@ -484,7 +497,11 @@ const DIVISIONS = [
       ["Corporate AI training","Team training that brings AI into everyday work, from writing to analysis."],
       ["AI for businesses","AI-based growth: automating routine work and improving customer service."],
       ["AI apps & automation","Custom AI assistants, workflows and web apps built for your needs."],
-      ["Alpha & Omega","Our own AI assistant, currently in development. Ask us for a demo update."]],
+      ["Alpha & Omega 2","Our own AI agent that thinks, plans and acts. Watch its film below and ask us for a demo."]],
+    films:[
+      {v:"alpha-omega", title:"Alpha & Omega 2", text:"Our AI agent that thinks, plans and acts, from the first idea to the final result. Ask us for a demo."},
+      {v:"society-app", title:"Housing Society Management AI", text:"One app for housing societies: resident directory, maintenance payments, complaints, visitors and community updates."},
+      {v:"school-app", title:"School Management App", text:"One app for schools: attendance, fees, notices, bus routes, and separate parent and student logins."}],
     serve:["Schools","Colleges","Corporates","Businesses","Teachers","Students","Working professionals"],
     fields:{qty:"Organisation and number of participants", extra:"Preferred mode (in person / online)"} },
   { id:"foods", short:"Foods", name:"Sindhuja Sarvam Foods", tag:"Food & beverages",
@@ -579,7 +596,7 @@ const waIcon = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
 /* ---------- Shared blocks ---------- */
 function divCard(d, feature){
   return `<a class="dcard${feature?" feature":""}" href="#${d.id}" data-hover-video="${vsrc(d)}.mp4">
-    <img src="${vsrc(d)}.jpg" alt="" loading="lazy">
+    <div class="dmedia" data-vslot><img src="${vsrc(d)}.jpg" alt="" loading="lazy"></div>
     <div class="in"><span class="tag">${esc(d.tag)}</span><h3>${esc(d.short)}</h3><p>${esc(d.blurb)}</p><span class="go">Explore →</span></div></a>`;
 }
 function divGrid(){ return `<div class="dgrid">${DIVISIONS.map((d,i)=>divCard(d,i===0)).join("")}</div>`; }
@@ -627,8 +644,11 @@ const VIEWS = {
       {label:"Daily essentials", ids:["foods","water","aluminium-foil"]},
       {label:"Eco-friendly & sustainable", ids:["banana-leaves","paper-napkins","plastic-recycling"]},
       {label:"Knowledge, trade & protection", ids:["ai-academy","import-export","insurance"]}];
-    const card = d=>`<a href="#${d.id}" aria-label="${esc(d.name)}"><figure><video data-auto muted loop playsinline preload="metadata" poster="${vsrc(d)}.jpg" src="${vsrc(d)}.mp4"></video><figcaption>${esc(d.short)}</figcaption></figure></a>`;
-    const reel = REEL_GROUPS.map(g=>`<div class="rgroup"><span class="eyebrow">${esc(g.label)}</span><div class="rrow" style="--n:${g.ids.length}">${g.ids.map(id=>card(byId[id])).join("")}</div></div>`).join("");
+    const card = d=>`<a href="#${d.id}" aria-label="${esc(d.name)}"><figure><video data-auto muted loop playsinline preload="metadata" poster="${vsrc(d)}.jpg" src="${vsrc(d)}.mp4"></video></figure></a>`;
+    const filmCard = (d,f)=>`<a href="#${d.id}" aria-label="${esc(f.title)}"><figure><video data-auto muted loop playsinline preload="metadata" poster="media/${f.v}.jpg" src="media/${f.v}.mp4"></video></figure></a>`;
+    const ai = byId["ai-academy"];
+    const reel = REEL_GROUPS.map(g=>`<div class="rgroup"><span class="eyebrow">${esc(g.label)}</span><div class="rrow" style="--n:${g.ids.length}">${g.ids.map(id=>card(byId[id])).join("")}</div></div>`).join("")
+      + (ai.films ? `<div class="rgroup"><span class="eyebrow">Our AI products</span><div class="rrow" style="--n:${ai.films.length}">${ai.films.map(f=>filmCard(ai,f)).join("")}</div></div>` : "");
     return `
     <section class="hero"><div class="wrap">
       <div class="hero-top">
@@ -777,7 +797,7 @@ const VIEWS = {
         <p class="lead">Hover over a division to watch its film, or open it to see products, services and enquiry options.</p></div>
       <div class="eco">${ORDER.map((id,i)=>{const d=byId[id];return `
         <article class="eco-card rv" data-hover-video="${vsrc(d)}.mp4">
-          <a class="eco-media" href="#${d.id}" data-vslot tabindex="-1" aria-hidden="true"><img src="${vsrc(d)}.jpg" alt="" loading="lazy"><span class="eco-num">${String(i+1).padStart(2,"0")}</span></a>
+          <a class="eco-media" href="#${d.id}" data-vslot tabindex="-1" aria-hidden="true"><img src="${vsrc(d)}.jpg" alt="" loading="lazy"></a>
           <div class="eco-body"><span class="kick">Sindhuja Sarvam</span><h3>${esc(d.name.replace(/^Sindhuja Sarvam /,""))}</h3>
             <p>${esc(ECO[id])}</p>${TAG[id]?`<em>${esc(TAG[id])}</em>`:""}
             <a class="btn btn-line" href="#${d.id}">Explore division →</a></div>
@@ -849,10 +869,11 @@ const VIEWS = {
 
   videos(){
     const chips = `<button type="button" data-f="all" aria-pressed="true">All</button>` + DIVISIONS.map(d=>`<button type="button" data-f="${d.id}" aria-pressed="false">${esc(d.short)}</button>`).join("");
-    const cards = DIVISIONS.map(d=>`<div class="vcard" data-div="${d.id}"><video controls playsinline preload="none" poster="${vsrc(d)}.jpg" src="${vsrc(d)}.mp4"></video><b>${esc(d.name)}</b><a href="#${d.id}">Visit division →</a></div>`).join("");
+    const cards = DIVISIONS.map(d=>`<div class="vcard" data-div="${d.id}"><video controls playsinline preload="none" poster="${vsrc(d)}.jpg" src="${vsrc(d)}.mp4"></video><b>${esc(d.name)}</b><a href="#${d.id}">Visit division →</a></div>`).join("")
+      + DIVISIONS.flatMap(d=>(d.films||[]).map(f=>`<div class="vcard" data-div="${d.id}"><video controls playsinline preload="none" poster="media/${f.v}.jpg" src="media/${f.v}.mp4"></video><b>${esc(f.title)}</b><a href="#${d.id}">${esc(d.short)} →</a></div>`)).join("");
     return `
     <section class="page-hero"><div class="wrap"><span class="eyebrow">Videos &amp; media</span><h1>Our films</h1>
-      <p class="lead">A short film for every division. Tap a video to play it with sound.</p></div></section>
+      <p class="lead">A short film for every division, plus films of our AI products. Tap a video to play it with sound.</p></div></section>
     <section class="band"><div class="wrap"><div class="filters" role="group" aria-label="Filter by division">${chips}</div><div class="vgrid">${cards}</div></div></section>`;
   },
 
@@ -916,6 +937,10 @@ const VIEWS = {
       <div class="sec-head"><span class="eyebrow">What we offer</span><h2 class="h2">Products &amp; services</h2></div>
       <div class="offers">${d.offers.map(o=>`<div class="offer"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("")}</div>
     </div></section>
+    ${d.films?`<section class="band dark" id="products"><div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Our AI products</span><h2 class="h2">Built by ${esc(d.name)}</h2><p class="lead">Watch our own AI products in action. Tap a film to play it with sound.</p></div>
+      <div class="vgrid">${d.films.map(f=>`<div class="vcard"><video controls playsinline preload="none" poster="media/${f.v}.jpg" src="media/${f.v}.mp4"></video><b>${esc(f.title)}</b><span class="vtext">${esc(f.text)}</span></div>`).join("")}</div>
+    </div></section>`:""}
 
     <section class="band"><div class="wrap two">
       <div style="display:grid;gap:18px"><span class="eyebrow">Who we serve</span><h2 class="h2">Built for</h2><div class="serve">${d.serve.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
@@ -1087,5 +1112,6 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 render();
 </script>
 
-<script src="/voice-assistant.js" defer></script>
 </body></html>
+</body>
+</html>
